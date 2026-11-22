@@ -1,4 +1,4 @@
-@ARTICLE{1459044,
+@article{g23:yedidia2005,
   author={Yedidia, J.S. and Freeman, W.T. and Weiss, Y.},
   journal={IEEE Transactions on Information Theory}, 
   title={Constructing free-energy approximations and generalized belief propagation algorithms}, 
@@ -10,7 +10,7 @@
   doi={10.1109/TIT.2005.850085}
 }
 
-@article{PRXQuantum.5.010308,
+@article{g23:tindall2024,
   title = {Efficient Tensor Network Simulation of IBM's Eagle Kicked Ising Experiment},
   author = {Tindall, Joseph and Fishman, Matthew and Stoudenmire, E. Miles and Sels, Dries},
   journal = {PRX Quantum},
@@ -25,3 +25,13 @@
   url = {https://link.aps.org/doi/10.1103/PRXQuantum.5.010308}
 }
 
+@article{g23:robeva-seigal,
+  author = {Robeva, Elina and Seigal, Anna},
+  title = {Duality of Graphical Models and Tensor Networks},
+  journal = {Information and Inference: A Journal of the IMA},
+  volume = {8},
+  number = {2},
+  pages = {273--288},
+  year = {2019},
+  doi = {10.1093/imaiai/iay009}
+}
