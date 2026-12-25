@@ -1,0 +1,56 @@
+TODO of sorts:
+
+1. Read the foundational papers in this order:
+
+Stoudenmire & Schwab (2016), Supervised Learning with Tensor Networks
+https://arxiv.org/abs/1605.05775
+- Feature maps, the MPS classifier, class outputs, the loss and local tensor optimization
+
+Han et al. (2018), Unsupervised Generative Modeling Using Matrix Product States
+https://arxiv.org/abs/1709.01662
+- Born probability distribution, normalization, negative log-likelihood, gradients and sampling
+
+Alkabetz & Arad (2021), Tensor networks contraction and the belief propagation algorithm
+https://arxiv.org/abs/2008.04433
+- BP approximates tensor network contraction and local environments
+
+
+## 2. First practical milestone: prepare tensor networks for machine learning
+
+Investigate how tensor networks are used as trainable machine learning models:
+
+- Encoding input data into local feature vectors
+- Assigning trainable tensors to nodes of a tensor network
+- Distinguishing physical, virtual and output indices
+- Obtaining model predictions through tensor network contraction
+- Defining loss functions for discriminative and generative learning
+- Computing gradients and optimizing tensor parameters
+
+
+## 3. First machine learning application: tensor network classifiers
+
+Investigate the mathematical formulation of discriminative learning with tensor networks, using 
+Stoudenmire and Schwab (2016), *Supervised Learning with Tensor Networks*:
+
+- Map input features into a higher-dimensional feature space
+- How does a tensor network represent a parameterized classification function
+- Class output index is introduced into the network
+- Contraction produces class scores and predictions (based on how classification loss is defined)
+- Gradients are computed w.r.t individual tensors -> tensor parameters are updated during training
+
+Extend the general tensor network representation from the previous milestone to support 
+classification.
+
+
+## 4. Following TODOs
+
+- Implement generative learning with tensor network Born machines, focusing on the representation 
+of probability distributions through squared tensor network amplitudes
+- Investigate how topology and bond dimensions affect model expressivity and learning
+- Implement data-adaptive topology construction based on mutual information as described by the 
+Chow–Liu algorithm
+- Extend data-adaptive tree topologies to graphs containing cycles
+- Introduce belief propagation for approximate contraction during training and compare it with 
+exact contraction.
+- Evaluate the final models against the baselines
+
