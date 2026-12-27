@@ -10,58 +10,56 @@ from network_generators import (
 )
 #--------------------------------
 
-""" Define the local tensor for the toy networks.
-###     x1 -- x2
-###      |     |
-###     x4 -- x3
-###
-The same 2x2 matrix is used on every edge, so each factor is:
-F(x_i, x_j) = [[2, 1], [1, 2]]
-This is a simple rank-2 tensor, and the total weight of a configuration is the product
-of all edge factors around the graph.
-"""
-F = np.array([
-    [2.0, 1.0],
-    [1.0, 2.0]
-])
 
-""" Define a few small example networks.
-###     Tree:     0 - 1 - 2
-###                    \
-###                     3
-###
-###     Single loop: 0 - 1
-###                  |   |
-###                  3 - 2
-###
-###     Multiple loops: 0 - 1
-###                     | \ |
-###                     3 - 2
-###
-Each graph is described by its number of variables and its undirected edges.
-"""
-networks = {
-    "Tree": {
-        "n": 4,
-        "edges": [(0, 1), (1, 2), (1, 3)]
-    },
-    "Single loop": {
-        "n": 4,
-        "edges": [(0, 1), (1, 2), (2, 3), (3, 0)]
-    },
-    "Multiple loops": {
-        "n": 4,
-        "edges": [(0, 1), (1, 2), (2, 3), (3, 0), (0, 2)]
-    }
-}
+# Network visualization
+def display_network(network):
+    """Display a chain tensor network in the terminal."""
+    n = network["n"]
 
-# Networks for more advanced testing
-networks.update({
-    **{f"Chain {n}": make_chain(n) for n in [4, 8, 12, 16]},
-    **{f"Ring {n}": make_ring(n) for n in [4, 8, 12, 16]},
-    **{f"Tree {d}": make_binary_tree(d) for d in [2, 3]},
-    **{f"Grid {r}x{c}": make_grid(r, c)
-       for r, c in [(2, 2), (2, 3), (3, 3), (4, 4)]},
-})
+    # Display virtual connections between tensors
+    print(" --- ".join(f"[A{i}]" for i in range(n)))
 
+    # Display physical indices
+    print("       ".join(" | " for _ in range(n)))
+    print("       ".join(f" s{i}" for i in range(n)))
+
+    # Display tensor dimensions
+    print("\nTensor shapes:")
+    for i, tensor in network["tensors"].items():
+        print(f"A{i}: {tensor.shape}")
 #--------------------------------
+
+
+def TN_chain():
+    d = 2  # Physical dimension of TN
+    D = 3  # Virtual (bond) dimension of TN
+
+    # Define network topology
+    network = make_chain(4)
+
+    # Initialize tensors for each node (with a random number generator)
+    rng = np.random.default_rng(42)
+    network["tensors"] = {
+        0: rng.normal(size=(d, D)),
+        1: rng.normal(size=(d, D, D)),
+        2: rng.normal(size=(d, D, D)),
+        3: rng.normal(size=(d, D)),
+    }
+
+    # Define the indices of each tensor
+    network["indices"] = {
+        0: ("s0", "a"),
+        1: ("s1", "a", "b"),
+        2: ("s2", "b", "c"),
+        3: ("s3", "c"),
+    }
+    return network
+#--------------------------------
+
+
+# Main
+if __name__ == "__main__":
+    network = TN_chain()
+    display_network(network)
+#--------------------------------
+
